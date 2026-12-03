@@ -4,7 +4,7 @@ Hey, I'm Akshay. I'm a 2026 Michigan Ross grad. I studied business, but I love s
 
 ## What this repo is
 
-This is where I keep everything I build while learning to automate the work sales and ops teams do by hand: workflows, data enrichment, and AI agents. Each project is based on a real problem, and a lot of them come straight from things I did manually as a BDR at Stedi.
+This is where I keep everything I build while learning to automate the work sales and ops teams do by hand: workflows, data enrichment, and AI agents. 
 
 Each project will get its own folder and README covering what it does, how to run it, and what I learned.
 
