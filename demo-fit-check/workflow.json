@@ -18,32 +18,6 @@
             {
               "fieldLabel": "Company",
               "requiredField": true
-            },
-            {
-              "fieldLabel": "Employees",
-              "fieldType": "number",
-              "requiredField": true
-            },
-            {
-              "fieldLabel": "Country",
-              "fieldType": "dropdown",
-              "fieldOptions": {
-                "values": [
-                  {
-                    "option": "United States"
-                  },
-                  {
-                    "option": "Canada"
-                  },
-                  {
-                    "option": "United Kingdom "
-                  },
-                  {
-                    "option": "Other"
-                  }
-                ]
-              },
-              "requiredField": true
             }
           ]
         },
@@ -52,54 +26,12 @@
       "type": "n8n-nodes-base.formTrigger",
       "typeVersion": 2.7,
       "position": [
-        0,
-        0
+        -192,
+        176
       ],
       "id": "2a3651a1-debd-4a4a-848f-4d67ea36bccf",
       "name": "On form submission",
       "webhookId": "d5e16155-041e-4c86-81d8-aabdcc3f2bf5"
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 4
-          },
-          "conditions": [
-            {
-              "id": "074a2364-0bb6-4c20-b565-ecb81d672337",
-              "leftValue": "={{ $json.Employees }}",
-              "rightValue": 50,
-              "operator": {
-                "type": "number",
-                "operation": "gt"
-              }
-            },
-            {
-              "id": "1534cf90-141f-4fdb-8c48-83b6df8cebb1",
-              "leftValue": "={{ $json.Country }}",
-              "rightValue": "United States",
-              "operator": {
-                "type": "string",
-                "operation": "equals"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.4,
-      "position": [
-        144,
-        48
-      ],
-      "id": "9c35ad31-bb26-4c7a-a9bf-b67d168f3953",
-      "name": "If"
     },
     {
       "parameters": {
@@ -118,11 +50,45 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        368,
+        704,
         -48
       ],
       "id": "5b54e2ab-27ea-4580-ac7d-0be7f26ba57a",
       "name": "Status is fit"
+    },
+    {
+      "parameters": {
+        "url": "https://api.apollo.io/api/v1/organizations/enrich",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "domain",
+              "value": "={{ $json.Email.split('@')[1] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        32,
+        176
+      ],
+      "id": "6404a170-5ed3-4ad2-8cf0-2d148ff25821",
+      "name": "HTTP Request",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "d1A6sDT1cCd4oDUC",
+          "name": "Apollo - bootcamp"
+        }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -141,11 +107,116 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        368,
+        704,
         144
       ],
       "id": "1f1ebe74-457a-4e32-af72-2cba0193997e",
-      "name": "Status is False"
+      "name": "Status is DQ"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e3a4c897-7fda-469f-a43e-5d32d958d7cb",
+              "name": "status",
+              "value": "review",
+              "type": "string"
+            },
+            {
+              "id": "8a0553e4-b4d7-4f7e-bc33-8bf118db3942",
+              "name": "email",
+              "value": "={{ $('On form submission').item.json.Email }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        480,
+        272
+      ],
+      "id": "0359125c-3b93-4fa5-846e-6229892f7559",
+      "name": "Needs Review"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "2b02215e-1c3b-4b9f-8e7c-ad5e797169a2",
+              "leftValue": "={{ $json.organization }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        256,
+        96
+      ],
+      "id": "8aa7de00-cdbd-4cd6-bdf8-21850ae1cd63",
+      "name": "Company Found?"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "074a2364-0bb6-4c20-b565-ecb81d672337",
+              "leftValue": "={{ $json.organization.estimated_num_employees }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "1534cf90-141f-4fdb-8c48-83b6df8cebb1",
+              "leftValue": "={{ $json.organization.country }}",
+              "rightValue": "United States",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        480,
+        48
+      ],
+      "id": "9c35ad31-bb26-4c7a-a9bf-b67d168f3953",
+      "name": "Fit Check"
     }
   ],
   "pinData": {},
@@ -154,14 +225,50 @@
       "main": [
         [
           {
-            "node": "If",
+            "node": "HTTP Request",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "If": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Company Found?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Needs Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Found?": {
+      "main": [
+        [
+          {
+            "node": "Fit Check",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Needs Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fit Check": {
       "main": [
         [
           {
@@ -172,7 +279,7 @@
         ],
         [
           {
-            "node": "Status is False",
+            "node": "Status is DQ",
             "type": "main",
             "index": 0
           }
@@ -186,7 +293,7 @@
     "binaryMode": "separate",
     "availableInMCP": true
   },
-  "versionId": "06c8da7e-5e31-4b0e-8fe7-abfe3ea2ef1a",
+  "versionId": "6ab70dc5-5ff6-47f5-bbf6-25ef4feac646",
   "meta": {
     "instanceId": "4fb060a1e1cacbf0f2a19d2001c964fbe8f8d41de512485eceacfb2450e2d207"
   },
