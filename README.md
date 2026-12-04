@@ -13,7 +13,7 @@ Each project will get its own folder and README covering what it does, how to ru
 | Project | What it does | Status |
 |---|---|---|
 | `fetch_users.py` | My first warm-up. Calls a public API, reads the JSON that comes back, and prints each user with the company they work for. | ✅ Done |
-| Stedi BDR process map | My old outbound process at Stedi, mapped out step by step, with the 3 best things to automate. | 🔜 Up next |
+| Demo request fit check (n8n) | Form → checks company size and country → tags each lead fit or DQ. | ✅ Done |
 
 ## Run fetch_users.py
 

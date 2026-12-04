@@ -1,0 +1,196 @@
+{
+  "name": "Demo request fit check",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Book a demo",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Company",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Employees",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Country",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "United States"
+                  },
+                  {
+                    "option": "Canada"
+                  },
+                  {
+                    "option": "United Kingdom "
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2a3651a1-debd-4a4a-848f-4d67ea36bccf",
+      "name": "On form submission",
+      "webhookId": "d5e16155-041e-4c86-81d8-aabdcc3f2bf5"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "074a2364-0bb6-4c20-b565-ecb81d672337",
+              "leftValue": "={{ $json.Employees }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "1534cf90-141f-4fdb-8c48-83b6df8cebb1",
+              "leftValue": "={{ $json.Country }}",
+              "rightValue": "United States",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        144,
+        48
+      ],
+      "id": "9c35ad31-bb26-4c7a-a9bf-b67d168f3953",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "333321d6-c782-4d50-b171-fab10cbd9850",
+              "name": "Status",
+              "value": "fit",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        368,
+        -48
+      ],
+      "id": "5b54e2ab-27ea-4580-ac7d-0be7f26ba57a",
+      "name": "Status is fit"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "620670f1-8fc5-4ec6-9ed1-3c3ca5e9f53c",
+              "name": "status",
+              "value": "DQ",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        368,
+        144
+      ],
+      "id": "1f1ebe74-457a-4e32-af72-2cba0193997e",
+      "name": "Status is False"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Status is fit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Status is False",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "06c8da7e-5e31-4b0e-8fe7-abfe3ea2ef1a",
+  "meta": {
+    "instanceId": "4fb060a1e1cacbf0f2a19d2001c964fbe8f8d41de512485eceacfb2450e2d207"
+  },
+  "nodeGroups": [],
+  "id": "dUaq09ZoeKrgiUm3",
+  "tags": []
+}
