@@ -13,7 +13,7 @@ Each project will get its own folder and README covering what it does, how to ru
 | Project | What it does | Status |
 |---|---|---|
 | `fetch_users.py` | My first warm-up. Calls a public API, reads the JSON that comes back, and prints each user with the company they work for. | ✅ Done |
-| Demo request fit check (n8n) | Form → checks company size and country → tags each lead fit or DQ. | ✅ Done |
+| [Demo request fit check (n8n)](demo-fit-check/) | Form → Apollo enrichment → fit, DQ or needs review → every lead logged to a Google Sheet → fits sent to Slack for an SDR to approve. | ✅ Done |
 
 ## Run fetch_users.py
 

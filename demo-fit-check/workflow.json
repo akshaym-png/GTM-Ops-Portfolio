@@ -31,7 +31,9 @@
       ],
       "id": "2a3651a1-debd-4a4a-848f-4d67ea36bccf",
       "name": "On form submission",
-      "webhookId": "d5e16155-041e-4c86-81d8-aabdcc3f2bf5"
+      "webhookId": "d5e16155-041e-4c86-81d8-aabdcc3f2bf5",
+      "retryOnFail": true,
+      "maxTries": 2
     },
     {
       "parameters": {
@@ -39,8 +41,14 @@
           "assignments": [
             {
               "id": "333321d6-c782-4d50-b171-fab10cbd9850",
-              "name": "Status",
+              "name": "status",
               "value": "fit",
+              "type": "string"
+            },
+            {
+              "id": "36328a05-70da-41d6-a613-143425ded32a",
+              "name": "reason",
+              "value": "Passed fit check",
               "type": "string"
             }
           ]
@@ -70,7 +78,9 @@
             }
           ]
         },
-        "options": {}
+        "options": {
+          "timeout": 10000
+        }
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
@@ -81,7 +91,8 @@
       "id": "6404a170-5ed3-4ad2-8cf0-2d148ff25821",
       "name": "HTTP Request",
       "retryOnFail": true,
-      "waitBetweenTries": 5000,
+      "waitBetweenTries": 1000,
+      "maxTries": 2,
       "credentials": {
         "httpHeaderAuth": {
           "id": "d1A6sDT1cCd4oDUC",
@@ -97,7 +108,13 @@
             {
               "id": "620670f1-8fc5-4ec6-9ed1-3c3ca5e9f53c",
               "name": "status",
-              "value": "DQ",
+              "value": "dq",
+              "type": "string"
+            },
+            {
+              "id": "9d18678a-56ff-48f8-8dec-f7d4e4a22e65",
+              "name": "reason",
+              "value": "Failed fit check",
               "type": "string"
             }
           ]
@@ -120,13 +137,19 @@
             {
               "id": "e3a4c897-7fda-469f-a43e-5d32d958d7cb",
               "name": "status",
-              "value": "review",
+              "value": "needs_review",
               "type": "string"
             },
             {
               "id": "8a0553e4-b4d7-4f7e-bc33-8bf118db3942",
               "name": "email",
               "value": "={{ $('On form submission').item.json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "aad18247-ac85-4ac4-b527-6ec6e3cdb18d",
+              "name": "reason",
+              "value": "Company not found or Apollo error",
               "type": "string"
             }
           ]
@@ -137,7 +160,7 @@
       "typeVersion": 3.5,
       "position": [
         480,
-        272
+        336
       ],
       "id": "0359125c-3b93-4fa5-846e-6229892f7559",
       "name": "Needs Review"
@@ -217,9 +240,398 @@
       ],
       "id": "9c35ad31-bb26-4c7a-a9bf-b67d168f3953",
       "name": "Fit Check"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Demo requests log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "submitted_at": "={{ $('On form submission').item.json.submittedAt }}",
+            "name": "={{ $('On form submission').item.json.Name }}",
+            "company": "={{ $('On form submission').item.json.Company }}",
+            "email": "={{ $('On form submission').item.json.Email.trim().toLowerCase() }}",
+            "domain": "={{ $('On form submission').item.json.Email.trim().toLowerCase().split('@')[1] }}",
+            "employees": "={{ $('HTTP Request').item.json.organization?.estimated_num_employees ?? '' }}",
+            "verdict": "={{ $json.status }}",
+            "reason": "={{ $json.reason }}",
+            "execution_id": "={{ $execution.id }}"
+          },
+          "matchingColumns": [
+            "email"
+          ],
+          "schema": [
+            {
+              "id": "submitted_at",
+              "displayName": "submitted_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "domain",
+              "displayName": "domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "employees",
+              "displayName": "employees",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "verdict",
+              "displayName": "verdict",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sdr_decision",
+              "displayName": "sdr_decision",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_at",
+              "displayName": "decided_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        928,
+        144
+      ],
+      "id": "31f57d9c-36af-4682-b213-215cc3075346",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KfOi9W9WWqNllqjE",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "db0a3081-bbc0-489e-8427-7450d1518fba",
+              "leftValue": "={{ $json.verdict }}",
+              "rightValue": "fit",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1152,
+        144
+      ],
+      "id": "3c47d720-5e12-47cc-afd8-ffe655e90e26",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "message": "=New fit demo request: {{ $('On form submission').item.json.Name }} at {{ $('On form submission').item.json.Company }} ({{ $('HTTP Request').item.json.organization?.estimated_num_employees }} employees)\nEmail: {{ $('On form submission').item.json.Email.trim().toLowerCase() }}\nApprove to route to an SDR?",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1376,
+        48
+      ],
+      "id": "7cbc8b01-2feb-408f-a23a-542ed01d6118",
+      "name": "Send message and wait for response",
+      "webhookId": "4e2077c7-ed64-4e34-ad36-2b67d931d7ae",
+      "credentials": {
+        "slackApi": {
+          "id": "C8qhtubtLFqCi5Sf",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Demo requests log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $('On form submission').item.json.Email.trim().toLowerCase() }}",
+            "sdr_decision": "={{ $json.data.approved ? 'approved' : 'declined' }}",
+            "decided_at": "={{ $json.data.respondedAt }}"
+          },
+          "matchingColumns": [
+            "email"
+          ],
+          "schema": [
+            {
+              "id": "submitted_at",
+              "displayName": "submitted_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "domain",
+              "displayName": "domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "employees",
+              "displayName": "employees",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "verdict",
+              "displayName": "verdict",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "sdr_decision",
+              "displayName": "sdr_decision",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_at",
+              "displayName": "decided_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1600,
+        48
+      ],
+      "id": "70108fd1-263e-44c0-b206-5f934060f00d",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KfOi9W9WWqNllqjE",
+          "name": "Google Sheets account"
+        }
+      }
     }
   ],
-  "pinData": {},
   "connections": {
     "On form submission": {
       "main": [
@@ -285,6 +697,72 @@
           }
         ]
       ]
+    },
+    "Status is fit": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Status is DQ": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs Review": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send message and wait for response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message and wait for response": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -293,9 +771,9 @@
     "binaryMode": "separate",
     "availableInMCP": true
   },
-  "versionId": "6ab70dc5-5ff6-47f5-bbf6-25ef4feac646",
+  "versionId": "fc60c605-b46a-4931-963e-88ac85efa56e",
   "meta": {
-    "instanceId": "4fb060a1e1cacbf0f2a19d2001c964fbe8f8d41de512485eceacfb2450e2d207"
+    "templateCredsSetupCompleted": true
   },
   "nodeGroups": [],
   "id": "dUaq09ZoeKrgiUm3",
