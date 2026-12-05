@@ -1,0 +1,55 @@
+account_id,name,domain,industry,region,employees,owner
+A001,Brightpath,brightpath.io,Fintech,EMEA,25,Sofia Romero
+A002,Nimbus Labs,nimbuslabs.io,Logistics,EMEA,60,Sofia Romero
+A003,Corvid Health,corvidhealth.io,Healthtech,NA-East,900,Priya Shah
+A004,Tallyhq,tallyhq.io,Devtools,NA-East,900,
+A005,Ferrow,ferrow.io,Fintech,EMEA,480,Sofia Romero
+A006,Quillstack,quillstack.io,Fintech,NA-West,25,Marcus Lee
+A007,Lumenrail,lumenrail.io,Healthtech,NA-East,60,Priya Shah
+A008,Orbitly,orbitly.io,HR Tech,EMEA,25,Sofia Romero
+A009,Pinegrove,pinegrove.io,Healthtech,EMEA,900,
+A010,Kestrel AI,kestrelai.io,Devtools,EMEA,480,Sofia Romero
+A011,Halcyon Pay,halcyonpay.io,Healthtech,NA-West,250,Marcus Lee
+A012,Driftwood,driftwood.io,Logistics,EMEA,1500,Sofia Romero
+A013,Ample Freight,amplefreight.io,Proptech,NA-East,1500,Priya Shah
+A014,Sunder,sunder.io,Devtools,NA-East,250,Priya Shah
+A015,Mosaic HR,mosaichr.io,Logistics,NA-West,60,Marcus Lee
+A016,Vantra,vantra.io,Proptech,NA-East,120,Priya Shah
+A017,Cobalt Desk,cobaltdesk.io,Fintech,NA-East,250,
+A018,Juniper Ops,juniperops.io,Logistics,NA-East,1500,Priya Shah
+A019,Northwind Data,northwinddata.io,HR Tech,NA-West,120,Marcus Lee
+A020,Rallypoint,rallypoint.io,Devtools,NA-East,250,Priya Shah
+A021,Saffron Labs,saffronlabs.io,Fintech,EMEA,250,Sofia Romero
+A022,Tidepool,tidepool.io,HR Tech,NA-East,120,Priya Shah
+A023,Upland Grid,uplandgrid.io,HR Tech,EMEA,1500,Sofia Romero
+A024,Verity,verity.io,HR Tech,NA-West,60,Marcus Lee
+A025,Wavelet,wavelet.io,Fintech,EMEA,25,Sofia Romero
+A026,Yardstick,yardstick.io,Healthtech,EMEA,1500,Sofia Romero
+A027,Zephyr Cloud,zephyrcloud.io,Fintech,NA-West,1500,Marcus Lee
+A028,Arcadia Med,arcadiamed.io,Proptech,NA-East,25,Priya Shah
+A029,Basalt,basalt.io,Logistics,NA-West,250,
+A030,Cinder,cinder.io,Proptech,EMEA,120,Sofia Romero
+A031,Delta Ledger,deltaledger.io,Logistics,NA-East,120,Priya Shah
+A032,Ember,ember.io,Devtools,NA-East,120,Priya Shah
+A033,Fathom,fathom.io,Devtools,EMEA,900,
+A034,Gridlock,gridlock.io,HR Tech,NA-East,900,Priya Shah
+A035,Harbor IQ,harboriq.io,HR Tech,NA-East,900,Priya Shah
+A036,Inkwell,inkwell.io,Healthtech,NA-East,250,Priya Shah
+A037,Jetstream,jetstream.io,Logistics,NA-West,900,Marcus Lee
+A038,Keystone HR,keystonehr.io,HR Tech,EMEA,60,Sofia Romero
+A039,Lattice Freight,latticefreight.io,Logistics,EMEA,1500,Sofia Romero
+A040,Meridian,meridian.io,Healthtech,NA-East,1500,Priya Shah
+A041,Nova Claims,novaclaims.io,Proptech,NA-East,120,Priya Shah
+A042,Onyx,onyx.io,Logistics,NA-West,25,Marcus Lee
+A043,Parallax,parallax.io,HR Tech,NA-East,900,Priya Shah
+A044,Quarry,quarry.io,Healthtech,NA-West,900,Marcus Lee
+A045,Redwood Pay,redwoodpay.io,Martech,NA-West,900,Marcus Lee
+A046,Signal Path,signalpath.io,Healthtech,NA-West,120,
+A047,Trellis,trellis.io,Healthtech,NA-East,900,Priya Shah
+A048,Umbra,umbra.io,HR Tech,EMEA,120,Sofia Romero
+A049,Vesper,vesper.io,HR Tech,EMEA,250,Sofia Romero
+A050,Willow,willow.io,Martech,EMEA,120,Sofia Romero
+A051,NIMBUS LABS,nimbuslabs.io,Logistics,EMEA,60,
+A052,"Halcyon Pay, Inc.",halcyonpay.io,Healthtech,NA-West,250,
+A053,verity,verity.io,HR Tech,NA-West,60,
+A054,Keystone HR Inc,keystonehr.io,HR Tech,EMEA,60,

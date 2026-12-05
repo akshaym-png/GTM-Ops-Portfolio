@@ -14,6 +14,7 @@ Each project will get its own folder and README covering what it does, how to ru
 |---|---|---|
 | `fetch_users.py` | My first warm-up. Calls a public API, reads the JSON that comes back, and prints each user with the company they work for. | ✅ Done |
 | [Demo request fit check (n8n)](demo-fit-check/) | Form → Apollo enrichment → fit, DQ or needs review → every lead logged to a Google Sheet → fits sent to Slack for an SDR to approve. | ✅ Done |
+| [CRM cleanup loop](crm-cleanup-loop/) | A fake startup CRM with planted mess. I write the rule for "done", and Claude loops until a check script proves every rule passes. Anything it can't fix goes to a human, never a guess. | ✅ Done |
 
 ## Run fetch_users.py
 

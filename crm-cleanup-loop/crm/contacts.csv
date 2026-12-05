@@ -1,0 +1,81 @@
+contact_id,account_id,first_name,last_name,title,email
+C001,A015,Maya,Haas,CFO,maya.haas@mosaichr.io
+C002,A006,Tom,Ruiz,RevOps Manager,tom.ruiz@quillstack.io
+C003,A041,Ravi,Silva,COO,ravi.silva@novaclaims.io
+C004,A005,Lena,Silva,COO,lena.silva@ferrow.io
+C005,A051,Hana,Chen,COO,hana.chen@nimbuslabs.io
+C006,A001,Leo,Haas,CEO,leo.haas@brightpath.io
+C007,A018,Grace,Ruiz,Head of Growth,grace.ruiz@juniperops.io
+C008,A028,Ravi,Brooks,VP Sales,ravi.brooks@arcadiamed.io
+C009,A047,Nina,Haas,CEO,nina.haas@trellis.io
+C010,A012,Hana,Ruiz,CEO,hana.ruiz@driftwood.io
+C011,A041,Omar,Haas,COO,omar.haas@novaclaims.io
+C012,A013,Maya,Okafor,CEO,maya.okafor@@amplefreight.io
+C013,A011,Noah,Haas,VP Sales,noah.haas@halcyonpay.io
+C014,A039,Grace,Brooks,VP Sales,grace.brooks@latticefreight.io
+C015,A008,Ben,Chen,RevOps Manager,ben.chen@orbitly.io
+C016,A004,Sam,Ito,VP Sales,sam.ito@tallyhq.io
+C017,A006,Kofi,Ruiz,CEO,kofi.ruiz@quillstack.io
+C018,A035,Maya,Patel,Sales Ops Lead,maya.patel@harboriq.io
+C019,A031,Noah,Patel,Head of Growth,noah.patel@deltaledger.io
+C020,A034,Wes,Silva,RevOps Manager,wes.silva@gridlock.io
+C021,A035,Chloe,Chen,CFO,chloe.chen@harboriq.io
+C022,A052,Ben,Brooks,COO,ben.brooks@halcyonpay.io
+C023,A029,Leo,Novak,RevOps Manager,leo.novak@basalt.io
+C024,A005,Grace,Kim,COO,grace.kim@ferrow.io
+C025,A036,Sam,Ito,RevOps Manager,sam.ito@inkwell.io
+C026,A001,Aisha,Kim,RevOps Manager,aisha.kim@brightpath.io
+C027,A005,Tom,Okafor,VP Sales,tom.okafor@ferrow.io
+C028,A033,Sam,Chen,Sales Ops Lead,sam.chen@fathom.io
+C029,A032,Chloe,Haas,RevOps Manager,chloe.haas@ember.io
+C030,A047,Ines,Ito,CFO,ines.ito@trellis.io
+C031,A016,Kofi,Silva,RevOps Manager,kofi.silva@vantra.io
+C032,A007,Leo,Silva,Head of Growth,leo.silva@lumenrail.io
+C033,A028,Jai,Brooks,CEO,jai.brooks@arcadiamed.io
+C034,A047,Tom,Ruiz,VP Sales, TOM.RUIZ@TRELLIS.IO 
+C035,A026,Grace,Ruiz,RevOps Manager,grace.ruiz@yardstick.io
+C036,A013,Chloe,Haas,CFO,chloe.haas@amplefreight.io
+C037,A009,Jai,Patel,Head of Growth,jai.patel@pinegrove.io
+C038,A030,Sam,Ruiz,CFO,sam.ruiz@cinder.io
+C039,A036,Leo,Kim,Sales Ops Lead,leo.kim@inkwell.io
+C040,A053,Dana,Ruiz,CEO,dana.ruiz@verity.io
+C041,A016,Ravi,Silva,CFO,ravi.silva@vantra.io
+C042,A031,Chloe,Silva,VP Sales,chloe.silva@deltaledger.io
+C043,A011,Lena,Kim,CFO,lena.kim@halcyonpay.io
+C044,A017,Elena,Chen,CFO,elena.chen@cobaltdesk.io
+C045,A045,Noah,Brooks,RevOps Manager,noah.brooks@redwoodpay.io
+C046,A013,Omar,Novak,VP Sales,omar.novak@amplefreight.io
+C047,A038,Noah,Kim,Sales Ops Lead,noah.kim@keystonehr.io
+C048,A021,Tom,Kim,COO,tom.kim@saffronlabs.io
+C049,A031,Hana,Haas,RevOps Manager,hana.haas@deltaledger.io
+C050,A004,Hana,Ruiz,CEO,hana.ruiz@tallyhq.io
+C051,A012,Aisha,Ito,VP Sales,aisha.ito@driftwood.io
+C052,A044,Sam,Silva,VP Sales,sam.silva@quarry.io
+C053,A037,Sam,Ito,COO,sam.ito@jetstream.io
+C054,A003,Wes,Ruiz,CFO,wes.ruiz@corvidhealth.io
+C055,A043,Ines,Ito,COO,ines.ito@parallax.io
+C056,A021,Nina,Novak,Sales Ops Lead,nina.novak@saffronlabs.io
+C057,A046,Grace,Novak,Head of Growth,grace.novak@signalpath.io
+C058,A026,Maya,Chen,CFO,n/a
+C059,A021,Aisha,Kim,CFO,aisha.kim@saffronlabs.io
+C060,A040,Ines,Ruiz,VP Sales,ines.ruiz@meridian.io
+C061,A054,Chloe,Haas,Head of Growth,chloe.haas@keystonehr.io
+C062,A009,Ben,Ruiz,RevOps Manager,ben.ruiz@pinegrove.io
+C063,A024,Omar,Patel,CFO,omar.patel@verity.io
+C064,A035,Omar,Ito,CEO,omar.ito@harboriq.io
+C065,A042,Hana,Kim,Sales Ops Lead,hana.kim@onyx.io
+C066,A036,Omar,Ruiz,RevOps Manager,omar.ruiz@inkwell.io
+C067,A017,Leo,Ruiz,Sales Ops Lead,leo.ruiz@cobaltdesk.io
+C068,A036,Maya,Chen,Head of Growth,maya.chen@inkwell.io
+C069,A039,Chloe,Okafor,RevOps Manager,chloe.okafor@latticefreight.io
+C070,A044,Nina,Haas,CFO,nina.haas@quarry.io
+C071,A017,Tom,Ruiz,Sales Ops Lead,tom.ruiz@cobaltdesk.io
+C072,A028,Nina,Kim,VP Sales,nina.kim@arcadiamed.io
+C073,A022,Maya,Chen,RevOps Manager,maya.chen@tidepool.io
+C074,A048,Elena,Haas,Sales Ops Lead,elena.haas@umbra.io
+C075,A028,Noah,Kim,VP Sales,noah.kim@arcadiamed.io
+C076,A005,Maya,Haas,VP Sales,maya.haas@ferrow.io
+C077,A024,Ines,Haas,RevOps Manager,ines.haas@verity.io
+C078,A028,Maya,Kim,Head of Growth,maya.kim@arcadiamed.io
+C079,A024,Tom,Okafor,RevOps Manager,tom.okafor@verity.io
+C080,A044,Sam,Ruiz,Head of Growth,sam.ruiz@quarry.io

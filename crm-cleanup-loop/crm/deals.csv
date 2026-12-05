@@ -1,0 +1,61 @@
+deal_id,account_id,name,stage,amount,close_date,owner
+D001,A050,Willow - Expansion,Proposal,48000,2026-12-05,Sofia Romero
+D002,A016,Vantra - New Biz,Closed Won,,2026-01-06,Priya Shah
+D003,A048,Umbra - Expansion,closed won,90000,2026-11-28,Sofia Romero
+D004,A048,Umbra - Expansion,Closed Won,,2026-12-04,Sofia Romero
+D005,A025,Wavelet - Expansion,Closed Won,,2026-04-27,Sofia Romero
+D006,A030,Cinder - New Biz,Demo,18000,2026-01-22,Sofia Romero
+D007,A051,Ample Freight - Expansion,Demo,90000,2026-02-25,Priya Shah
+D008,A018,Juniper Ops - Renewal,Demo,36000,2026-11-27,Priya Shah
+D009,A035,Harbor IQ - New Biz,Demo,12000,2026-05-06,Priya Shah
+D010,A038,Keystone HR - Expansion,Closed Lost,12000,2026-02-20,Sofia Romero
+D011,A028,Arcadia Med - Expansion,Demo,36000,2026-10-17,Priya Shah
+D012,A008,Orbitly - Renewal,Demo,18000,2026-05-02,Sofia Romero
+D013,A046,Signal Path - Renewal,Demo,90000,2026-09-22,Marcus Lee
+D014,A047,Trellis - Renewal,Negotiaton,60000,2026-04-12,Priya Shah
+D015,A028,Arcadia Med - Renewal,Discovery,24000,2026-10-11,Priya Shah
+D016,A043,Parallax - Renewal,Closed Won,24000,2026-09-10,Priya Shah
+D017,A043,Parallax - Expansion,Demo,60000,2026-05-18,Priya Shah
+D018,A009,Pinegrove - Renewal,Discovery,36000,2026-11-24,Sofia Romero
+D019,A052,Driftwood - Expansion,Negotiation,36000,2026-09-27,Sofia Romero
+D020,A001,Brightpath - New Biz,Demo,36000,2026-10-20,Sofia Romero
+D021,A042,Onyx - Expansion,Demo,36000,2026-11-07,Marcus Lee
+D022,A033,Fathom - Renewal,Proposal,18000,2026-11-03,Sofia Romero
+D023,A019,Northwind Data - Renewal,Proposal,48000,2026-06-03,Marcus Lee
+D024,A049,Vesper - Expansion,Demo,18000,2026-04-05,Sofia Romero
+D025,A002,Nimbus Labs - Expansion,Discovery,48000,2026-02-15,Sofia Romero
+D026,A027,Zephyr Cloud - Renewal,Closed Won,18000,2026-12-23,Marcus Lee
+D027,A025,Wavelet - New Biz,Demo ,18000,2026-11-23,Sofia Romero
+D028,A001,Brightpath - New Biz,Closed Won,90000,2026-07-08,Sofia Romero
+D029,A012,Driftwood - Renewal,Closed Won,48000,2026-08-02,Sofia Romero
+D030,A036,Inkwell - New Biz,Demo,36000,2026-03-26,Priya Shah
+D031,A099,Cinder - Renewal,Negotiation,48000,2026-06-25,Sofia Romero
+D032,A029,Basalt - Renewal,Proposal,48000,2026-07-27,Marcus Lee
+D033,A036,Inkwell - New Biz,Demo,60000,2026-08-15,Priya Shah
+D034,A017,Cobalt Desk - Renewal,Negotiation,24000,2026-09-16,Priya Shah
+D035,A041,Nova Claims - Expansion,Demo,12000,2026-12-10,Priya Shah
+D036,A016,Vantra - Expansion,Demo,48000,2026-02-05,Priya Shah
+D037,A010,Kestrel AI - Renewal,Demo,18000,2026-12-07,Sofia Romero
+D038,A005,Ferrow - Expansion,Demo,48000,2026-08-14,Sofia Romero
+D039,A004,Tallyhq - Expansion,Discovery,36000,2026-10-23,Priya Shah
+D040,A002,Nimbus Labs - Renewal,Closed Won,36000,2026-08-01,Sofia Romero
+D041,A023,Upland Grid - Expansion,Demo,90000,2026-07-18,Sofia Romero
+D042,A048,Umbra - Renewal,Negotiation,18000,2026-08-08,Sofia Romero
+D043,A018,Juniper Ops - New Biz,Demo,36000,2026-06-22,Priya Shah
+D044,A054,Quarry - Renewal,Closed Won,18000,2026-08-05,Marcus Lee
+D045,A040,Meridian - Expansion,Proposal,48000,2026-10-22,Priya Shah
+D046,A002,Nimbus Labs - Expansion,Discovery,18000,2026-08-06,Sofia Romero
+D047,A004,Tallyhq - Expansion,Demo,18000,2026-08-11,Priya Shah
+D048,A022,Tidepool - Expansion,Negotiation,24000,2026-07-09,Priya Shah
+D049,A006,Quillstack - Renewal,Proposal,48000,2026-01-12,Marcus Lee
+D050,A015,Mosaic HR - Renewal,Prospecting,12000,2026-01-08,Marcus Lee
+D051,A013,Ample Freight - Renewal,Closed Won,18000,2026-04-05,Priya Shah
+D052,A031,Delta Ledger - Renewal,Negotiation,18000,2026-08-23,Priya Shah
+D053,A017,Cobalt Desk - New Biz,Negotiation,48000,2026-10-24,Priya Shah
+D054,A046,Signal Path - New Biz,Discovery,24000,2026-02-19,Marcus Lee
+D055,A002,Nimbus Labs - Renewal,Closed Lost,60000,2026-07-13,Sofia Romero
+D056,A120,Signal Path - Renewal,Discovery,60000,2026-11-08,Marcus Lee
+D057,A007,Lumenrail - Expansion,Negotiation,90000,2026-11-20,Priya Shah
+D058,A008,Orbitly - Renewal,Closed Won,90000,2026-01-12,Sofia Romero
+D059,A035,Harbor IQ - Expansion,Demo,12000,2026-09-21,Priya Shah
+D060,A022,Tidepool - Expansion,Discovery,90000,2026-08-04,Priya Shah
