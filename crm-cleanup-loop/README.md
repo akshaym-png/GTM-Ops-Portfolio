@@ -2,6 +2,8 @@
 
 A practice run at loop engineering. Instead of checking Claude's work every round, I write the rule for "done" and Claude keeps working until a script proves the rule is met.
 
+I built this after hearing Boris Cherny, the guy who created Claude Code, say he doesn't really prompt Claude anymore. Instead he writes loops that prompt it for him ([his Acquired Unplugged interview, June 2026](https://workos.com/blog/boris-cherny-claude-code-acquired-interview-takeaways)). And it's not just him. Cat Wu, Head of Product for Claude Code, has talked about the team running routines that review code, fix failing builds, and pick up tickets and draft fixes before anyone asks ([The Neuron, June 2026](https://theneuron.ai/explainer-articles/claude-code-creators-boris-cherny-and-cat-wu-explain-how-to-use-agent-loops/)). I wanted to try that on an ops problem. I followed Anthropic's guide, [Loop engineering: Getting started with loops](https://claude.com/resources/articles/getting-started-with-loops). Its big idea is that you don't hand Claude the whole job at once. You decide which part of the loop to give away (the check, the stop condition, the trigger) and keep the judgment calls for yourself. This project is the goal-based version: Claude's `/goal` command, a stop condition I wrote, and a script that proves it.
+
 ## The problem
 
 Every startup CRM gets messy: duplicate companies, accounts nobody owns, deals stuck in stages that don't exist, a pipeline report that doesn't match the deals. Cleaning it usually means someone fixing rows one by one and checking their own work.
