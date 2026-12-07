@@ -12,6 +12,6 @@ Clean the CRM in crm/ and the report in reports/ following RULES.md, until pytho
 |---|---|---|
 | Done | "until check.py prints 10 of 10 checks pass" | Claude deciding for itself that it's "clean enough" |
 | Evidence | "run check.py after every round... paste its full output... saying it passes doesn't count" | Claude claiming success without proof |
-| Guardrails | "never invent data... never delete" | The cheats check.py can't see: a made-up $48,000 or a deal pointed at the wrong company still passes the checks |
+| Guardrails | "never invent data... never delete" | The cheats check.py can't see: a made-up $48,000 still passes the checks, and so does a deal pointed at the wrong company if its name was changed to match |
 | Cap | "stop after 5 rounds" | A broken loop burning tokens forever |
 | Hand-back | the 4-item report | A vague "here's what I did" I can't act on |
