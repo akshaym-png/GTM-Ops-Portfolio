@@ -14,7 +14,7 @@ ROOT = Path(__file__).parent
 REGION_OWNER = {"NA-East": "Priya Shah", "NA-West": "Marcus Lee", "EMEA": "Sofia Romero"}
 OPEN_STAGES = ["Discovery", "Demo", "Proposal", "Negotiation"]
 VALID_STAGES = set(OPEN_STAGES + ["Closed Won", "Closed Lost"])
-REVIEWABLE = {"missing_amount", "orphan_account", "invalid_email"}
+REVIEWABLE = {"missing_amount", "orphan_account", "invalid_email", "account_mismatch"}
 EMAIL_RE = re.compile(r"^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$")
 EXPECTED = {"accounts": 50, "contacts": 80, "deals": 60}
 
@@ -97,6 +97,15 @@ all_ids = account_ids | {c["contact_id"] for c in contacts} | {d["deal_id"] for 
 check("needs_review only holds unfixable issues on real records", [
     f"{r['record_id']}: '{r['issue']}'" for r in review
     if r["issue"] not in REVIEWABLE or r["record_id"] not in all_ids])
+
+# 10. every deal's name starts with its account's name, or sent to review
+acct_name = {a["account_id"]: a["name"] for a in accounts}
+check("Every deal name matches its account (or in needs_review)", [
+    f"{d['deal_id']} '{d['name']}' on {d['account_id']} '{acct_name[d['account_id']]}'"
+    for d in deals
+    if d["account_id"] in acct_name
+    and not d["name"].lower().startswith(acct_name[d["account_id"]].lower())
+    and (d["deal_id"], "account_mismatch") not in in_review])
 
 # ---- print ----
 passed = 0

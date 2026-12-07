@@ -1,1 +1,10 @@
 record_type,record_id,issue,note
+deal,D002,missing_amount,Closed Won with no amount; amount not guessed
+deal,D004,missing_amount,Closed Won with no amount; amount not guessed
+deal,D005,missing_amount,Closed Won with no amount; amount not guessed
+deal,D031,orphan_account,account A099 does not exist
+deal,D056,orphan_account,account A120 does not exist
+deal,D007,account_mismatch,deal names 'Ample Freight' but points at A002 'Nimbus Labs'
+deal,D019,account_mismatch,deal names 'Driftwood' but points at A011 'Halcyon Pay'
+deal,D044,account_mismatch,deal names 'Quarry' but points at A038 'Keystone HR'
+contact,C058,invalid_email,no recoverable email (value: 'n/a')

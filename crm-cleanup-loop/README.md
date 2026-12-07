@@ -12,10 +12,11 @@ Every startup CRM gets messy: duplicate companies, accounts nobody owns, deals s
 
 | File | What it does |
 |---|---|
-| `crm/` | A fake B2B SaaS CRM: 54 account rows (50 real companies plus 4 duplicates), 80 contacts, 60 deals, and an empty review queue |
+| `crm/` | A fake B2B SaaS CRM: 54 account rows (50 real companies plus 4 duplicates), 80 contacts, 60 deals, and a review queue (`needs_review.csv`) for what a human has to decide |
 | `reports/pipeline_summary.csv` | A pipeline report that's out of date on purpose |
-| `RULES.md` | The business rules: who owns what, valid stages, what can and can't be fixed |
-| `check.py` | The referee. Tests all 9 rules, prints PASS or FAIL for each, and only reads files |
+| `RULES.md` | The business rules: who owns what, valid stages, how to merge duplicates, what can and can't be fixed |
+| `clean.py` | The repeatable cleanup. Normalizes every field, merges duplicate accounts by domain, validates what's left, and rebuilds the report |
+| `check.py` | The referee. Runs 10 checks, prints PASS or FAIL for each, and only reads files |
 | `generate_data.py` | Resets everything back to the messy starting point |
 | `GOAL.md` | My stop condition for Claude |
 
@@ -29,10 +30,30 @@ You'll need Python 3. No installs needed.
 
 ```bash
 python3 generate_data.py   # reset to the mess
-python3 check.py           # see what's broken (starts at 1 of 9)
+python3 check.py           # see what's broken
+python3 clean.py           # clean it
+python3 check.py           # 10 of 10
 ```
 
-Then, in Claude Code from this folder, run `/goal` with the stop condition from `GOAL.md`.
+Or, in Claude Code from this folder, run `/goal` with the stop condition from `GOAL.md` and let Claude do it.
+
+## How clean.py works
+
+It runs in four steps, in order, and gives the same result every time:
+
+1. **Normalize.** Trim spaces, fix casing, fix emails (lowercase, no spaces, one `@`), and map stage typos to real stages (`Prospecting` becomes Discovery).
+2. **Merge.** Accounts with the same domain are the same company. The oldest ID survives. Any field that's blank on the survivor is copied from the duplicate. If both have different values, the survivor's value is kept and the conflict is printed. Contacts and deals move to the survivor before the duplicate is deleted. Then owners are set from region.
+3. **Validate.** Anything the rules can't fix goes to `crm/needs_review.csv` instead of being guessed.
+4. **Report.** Rebuild `reports/pipeline_summary.csv` from the cleaned deals.
+
+On the starting mess, it merges 4 accounts (54 to 50), keeps all 80 contacts and 60 deals, and sends 9 records to a human:
+
+- 3 Closed Won deals with no amount (D002, D004, D005)
+- 2 deals pointing at accounts that don't exist (D031, D056)
+- 3 deals named for a different company than the account they sit on (D007, D019, D044)
+- 1 contact whose email is just "n/a" (C058)
+
+The 10th check is the one that catches deals on the wrong account. It was added after the first run, below.
 
 ## Result
 
@@ -49,6 +70,5 @@ The best part wasn't on the checklist. Claude noticed that 3 deals sitting on du
 
 ## What I'd do next
 
-- **Add a rule for deals whose name doesn't match their account**, so the next run flags them on its own and doesn't rely on Claude happening to notice.
 - **Make it harder.** The first run passed in one round, so the loop never had to retry. A messier dataset would show whether it actually learns from a failed check.
 - **Point it at a real tool.** Same loop, but against a Google Sheet or a CRM like HubSpot, through a connector.
