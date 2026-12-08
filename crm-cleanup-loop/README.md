@@ -92,4 +92,4 @@ What the checks caught:
 
 - **Make it harder.** The first run passed in one round, so the loop never had to retry. A messier dataset would show whether it actually learns from a failed check.
 - **Point it at a real tool.** Same loop, but against a Google Sheet or a CRM like HubSpot, through a connector.
-- Fix the report inputs: get owners to repoint D031 and D056 to real accounts, fill the 3 missing Closed Won amounts, and regenerate close dates relative to today so the overdue query means something.
+- **Fix the report inputs.** Get owners to repoint D031 and D056 to real accounts, fill the 3 missing Closed Won amounts, and regenerate close dates relative to today so the overdue query means something.
