@@ -68,7 +68,28 @@ I didn't take its word for it. I re-ran the check myself and compared everything
 
 The best part wasn't on the checklist. Claude noticed that 3 deals sitting on duplicate accounts had names that didn't match (like an "Ample Freight" deal attached to Nimbus Labs). It followed the merge rule but flagged them for me instead of quietly moving on. No check covered that, and that's why the prompt asks for a full report at the end.
 
+## Reporting with SQL
+
+Once the CRM was clean, I wanted to see if it could answer the questions a sales leader would actually ask. I picked three:
+
+1. How much open pipeline is there in each region?
+2. What's each owner's win rate, and how much have they closed?
+3. Which owners have open deals past their close date, and how much is in them?
+
+Each question is a DuckDB query in `sql/` that reads the CSVs directly. Each one has a check in `sql/checks/` that compares the answer against the raw deals file. DuckDB is installed in a `.venv`, and one command reruns everything from `builder-portfolio/`:
+
+```bash
+.venv/bin/python crm-cleanup-loop/run.py
+```
+
+What the checks caught:
+
+- **A join can silently lose money.** Region lives on accounts, so open pipeline needs a join. An inner join quietly dropped 2 deals worth $108K because their accounts don't exist (the same 2 orphans in `needs_review.csv`). The totals check showed $1.71M after the join against $1.82M in the deals file. The query uses a left join instead, so those deals show up with a blank region rather than disappearing.
+- **Missing amounts stay missing.** 3 Closed Won deals have no amount. The win rate query counts them and reports how many are missing per owner, but doesn't fill them in, so the closed-won totals are low by an unknown amount.
+- **The overdue numbers come from the fake data, not from the reps.** 44 of 46 open deals are past their close date. That's because the generator picks a random close date across all of 2026, and the data was made in December, so almost every date was already in the past. On real data this query would be useful. Here it mostly shows how the mock data was built.
+
 ## What I'd do next
 
 - **Make it harder.** The first run passed in one round, so the loop never had to retry. A messier dataset would show whether it actually learns from a failed check.
 - **Point it at a real tool.** Same loop, but against a Google Sheet or a CRM like HubSpot, through a connector.
+- Fix the report inputs: get owners to repoint D031 and D056 to real accounts, fill the 3 missing Closed Won amounts, and regenerate close dates relative to today so the overdue query means something.
