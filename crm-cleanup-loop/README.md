@@ -88,6 +88,28 @@ What the checks caught:
 - **Missing amounts stay missing.** 3 Closed Won deals have no amount. The win rate query counts them and reports how many are missing per owner, but doesn't fill them in, so the closed-won totals are low by an unknown amount.
 - **The overdue numbers come from the fake data, not from the reps.** 44 of 46 open deals are past their close date. That's because the generator picks a random close date across all of 2026, and the data was made in December, so almost every date was already in the past. On real data this query would be useful. Here it mostly shows how the mock data was built.
 
+## Loading it into a real database
+
+CSVs are basically spreadsheets. They'll take anything you type. So I loaded the cleaned data into a DuckDB database with rules turned on:
+
+- every account and deal ID has to be unique
+- every deal and contact has to point at an account that actually exists
+- amounts have to be numbers, and stage has to be one of the 6 real stages
+
+Then I tried to sneak in three bad rows: a duplicate account, a deal on a company that doesn't exist, and an amount typed as "forty-eight thousand." The database rejected all three. A copy of the CSVs took all three without a single error.
+
+The 2 orphan deals (D031, D056) can't go in the main table, so they land in deals_needs_review with the reason. Nothing gets lost: $1.71M in deals plus $108K in review is the same $1.818M as the CSVs.
+
+What the rules can't catch: the 3 deals filed under the wrong company still loaded fine. A rule can check that an account exists, not that it's the right one. That still takes the cleanup check and a person.
+
+To rebuild and test (from `builder-portfolio/`):
+
+```bash
+.venv/bin/python crm-cleanup-loop/build_db.py
+.venv/bin/python crm-cleanup-loop/prove_db.py
+.venv/bin/python crm-cleanup-loop/check_db.py
+```
+
 ## What I'd do next
 
 - **Make it harder.** The first run passed in one round, so the loop never had to retry. A messier dataset would show whether it actually learns from a failed check.
