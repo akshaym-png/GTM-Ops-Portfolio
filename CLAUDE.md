@@ -27,6 +27,7 @@ Demo fit check:
 
 ## Rules
 - **Never invent or guess data.** No made-up amounts, accounts, emails, owners or account links. If something can't be fixed from the data and the rules, flag it for review (in the CRM, `crm/needs_review.csv` with a reason) and tell me. Never delete records to make a check pass.
+- **Session notes:** at the start of a session, read `NOTES.md` if it exists. Before you hand back at the end of a task, update it. It's gitignored and stays private.
 - **Never `git push` without asking me first.** Don't commit unless I ask.
 - **After any change, run the relevant check and paste its full output.** Not a summary, and "it passes" doesn't count. If you touched more than one build, run each build's check. If something fails, say so and show it.
 - No credentials in `workflow.json` or anywhere else. n8n credentials get added in n8n after import.
