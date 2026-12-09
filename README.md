@@ -4,7 +4,9 @@ Hey, I'm Akshay. I'm a 2026 Michigan Ross grad. I studied business, but I love s
 
 ## What this repo is
 
-This is where I keep everything I build while learning to automate the work sales and ops teams do by hand: workflows, data enrichment, and AI agents. 
+When I was a kid, I'd shoot around in the driveway and play out scenarios in my head: down 2, five seconds left, Game 7. This repo is the adult version of that. I make up problems I'd run into in a GTM or ops role at a software startup, then ship a fix.
+
+It's also where I keep everything I build while learning to automate the work sales and ops teams do by hand: workflows, data enrichment, and AI agents. 
 
 Each project will get its own folder and README covering what it does, how to run it, and what I learned.
 
