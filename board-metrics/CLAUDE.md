@@ -15,6 +15,8 @@ company, built from a billing event log. Public repo: the company, customers and
   DEFINITIONS.md, flag it and tell me.
 
 ## Data
+- `flag_impact.py` (run by `run.py`): what-if impact of each flag, from corrected copies of the log
+  in a temp folder. Writes `output/flag_impact.csv`. Never writes `events.csv`; reported numbers don't change.
 - `events.csv`: one row per billing event. Columns: event_id, customer_id, customer_name, event_date,
   event_type (new, upgrade, downgrade, cancel, reactivate), mrr_change, mrr_after, plan.
 - Regenerate (from the repo root): `python3 board-metrics/generate_events.py`. This overwrites

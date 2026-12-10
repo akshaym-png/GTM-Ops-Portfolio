@@ -2,3 +2,4 @@
 *.duckdb
 NOTES.md
 board-metrics/output/
+__pycache__/

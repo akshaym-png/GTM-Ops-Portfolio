@@ -92,5 +92,26 @@ for r in bridge:
         bad.append(f"{r['month']}: python {mrr * 12} != bridge {r['end_arr']}")
 report("(e) bridge end ARR matches an independent Python recompute", bad, f"{len(bridge)} months")
 
+# (f) flag_impact.py's what-if engine: with no corrections it reproduces the reported bridge and
+#     retention exactly, and running every scenario leaves events.csv byte-for-byte unchanged.
+import hashlib  # noqa: E402
+import flag_impact  # noqa: E402
+before = hashlib.sha256((HERE / "events.csv").read_bytes()).hexdigest()
+raw_rows = flag_impact.load_events()
+same_bridge, same_ret = flag_impact.metrics(raw_rows)
+bad = []
+if same_bridge != bridge:
+    bad.append("bridge from an unchanged copy of the log differs from the reported bridge")
+if same_ret != retention:
+    bad.append("retention from an unchanged copy of the log differs from the reported retention")
+n_scen = 0
+for _name, _issue, _cid, _ids, fixed in flag_impact.scenarios(raw_rows):
+    flag_impact.metrics(fixed)
+    n_scen += 1
+if hashlib.sha256((HERE / "events.csv").read_bytes()).hexdigest() != before:
+    bad.append("events.csv changed while running the what-if scenarios")
+report("(f) what-if engine: identity reproduces reported figures, events.csv untouched", bad,
+       f"{n_scen} scenarios run")
+
 print(f"\n{sum(results)} of {len(results)} checks pass.")
 sys.exit(0 if all(results) else 1)

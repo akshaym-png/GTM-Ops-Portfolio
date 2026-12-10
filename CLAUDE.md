@@ -21,8 +21,8 @@ SQL reporting and DB (use the venv):
 - `.venv/bin/python crm-cleanup-loop/prove_db.py`: all 3 bad inserts must be REJECTED by the DB.
 
 Board metrics (use the venv):
-- `.venv/bin/python board-metrics/run.py`: runs `sql/flags.sql`, `bridge.sql` and `retention.sql`, prints each, writes `board-metrics/output/*.csv`.
-- `.venv/bin/python board-metrics/check.py`: the referee. Read-only. Must end `5 of 5 checks pass.` (exit 0).
+- `.venv/bin/python board-metrics/run.py`: runs `sql/flags.sql`, `bridge.sql` and `retention.sql`, prints each, writes `board-metrics/output/*.csv`, then runs `flag_impact.py` (what-if impact of each data flag, `output/flag_impact.csv`).
+- `.venv/bin/python board-metrics/check.py`: the referee. Read-only. Must exit 0 (every check PASS).
 
 Demo fit check:
 - `python3 -m json.tool demo-fit-check/workflow.json > /dev/null`: the only local check; it confirms the export still parses.
@@ -46,4 +46,5 @@ Demo fit check:
 - Reporting queries: `crm-cleanup-loop/sql/`; their reconciliation checks: `crm-cleanup-loop/sql/checks/`
 - Sheet columns and n8n credential setup: `demo-fit-check/README.md`
 - Board metrics pack (billing event log, metric definitions, planted data issues, its own rules): `board-metrics/` (start with `board-metrics/CLAUDE.md`)
+- Board commentary skill (one-page CFO write-up of the board metrics): `.claude/skills/board-commentary/`
 - Project write-ups and results: each folder's `README.md`; project index: root `README.md`
