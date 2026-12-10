@@ -20,6 +20,10 @@ SQL reporting and DB (use the venv):
 - `.venv/bin/python crm-cleanup-loop/check_db.py`: must print 4 PASS (exit 0).
 - `.venv/bin/python crm-cleanup-loop/prove_db.py`: all 3 bad inserts must be REJECTED by the DB.
 
+Board metrics (use the venv):
+- `.venv/bin/python board-metrics/run.py`: runs `sql/flags.sql`, `bridge.sql` and `retention.sql`, prints each, writes `board-metrics/output/*.csv`.
+- `.venv/bin/python board-metrics/check.py`: the referee. Read-only. Must end `5 of 5 checks pass.` (exit 0).
+
 Demo fit check:
 - `python3 -m json.tool demo-fit-check/workflow.json > /dev/null`: the only local check; it confirms the export still parses.
 
