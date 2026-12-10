@@ -30,6 +30,7 @@ Demo fit check:
 - **Session notes:** at the start of a session, read `NOTES.md` if it exists. Before you hand back at the end of a task, update it. It's gitignored and stays private.
 - **Never `git push` without asking me first.** Don't commit unless I ask.
 - **After any change, run the relevant check and paste its full output.** Not a summary, and "it passes" doesn't count. If you touched more than one build, run each build's check. If something fails, say so and show it.
+- **Report anything I didn't ask for.** If you change code, data, settings or numbers beyond the request (tuning a parameter, rerunning with different inputs, fixing something on the side), list each change in your hand-back with what changed (old → new) and why. This includes changes you make and then keep between runs.
 - No credentials in `workflow.json` or anywhere else. n8n credentials get added in n8n after import.
 
 ## Where things live (read these, don't copy them here)
@@ -40,4 +41,5 @@ Demo fit check:
 - DB schema and constraints: the `CREATE TABLE` statements in `crm-cleanup-loop/build_db.py`
 - Reporting queries: `crm-cleanup-loop/sql/`; their reconciliation checks: `crm-cleanup-loop/sql/checks/`
 - Sheet columns and n8n credential setup: `demo-fit-check/README.md`
+- Board metrics pack (billing event log, metric definitions, planted data issues, its own rules): `board-metrics/` (start with `board-metrics/CLAUDE.md`)
 - Project write-ups and results: each folder's `README.md`; project index: root `README.md`
