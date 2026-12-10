@@ -1,7 +1,5 @@
 # Board metrics pack
 
-I directed and reviewed this project, and Claude Code wrote the code, SQL and tests. I wrote the metric definitions and the rules, made the calls the definitions left open, and checked the output at each step.
-
 ## The problem
 
 A board pack has to get two things right. The numbers have to be correct, and the commentary has to say what happened, including the bad news. Both can go wrong without anyone noticing. A typo in the billing system can sit inside ARR for months. A write-up can lead with expansion and push churn into a footnote. I wanted to build a pack where every number on the page traces back to one cell, and where the page fails a check if it leaves out a known data problem.
