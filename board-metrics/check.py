@@ -1,7 +1,11 @@
 """Referee for the board-metrics engine. Read-only: runs the SQL in sql/ fresh against
-events.csv (it doesn't trust output/) and checks the results. Exit 1 on any FAIL.
+the billing log (it doesn't trust output/) and checks the results. Exit 1 on any FAIL.
 
-    .venv/bin/python board-metrics/check.py
+    .venv/bin/python board-metrics/check.py                  # events.csv, strict
+    .venv/bin/python board-metrics/check.py --source sheet   # pulled/events.csv
+
+With --source sheet, (c) reports what flags.sql finds but doesn't require the planted issues:
+a real billing export has no planted list. The default local run stays strict.
 """
 import csv
 import json
@@ -13,8 +17,13 @@ from datetime import date
 from pathlib import Path
 import duckdb
 
+import source
+
 HERE = Path(__file__).resolve().parent
-os.chdir(HERE)
+EVENTS_DIR, _out, STRICT = source.resolve()
+LOG = source.require_log(EVENTS_DIR)
+os.chdir(EVENTS_DIR)  # the SQL reads events.csv relative to the working directory
+print(f"billing log: {LOG}{'' if STRICT else '  (planted issues reported, not required)'}\n")
 con = duckdb.connect()
 
 
@@ -62,8 +71,14 @@ for f in flags:
     flagged[f["issue"]].add(f["event_id"])
 bad = [f"{issue}: missing {sorted(ids - flagged[issue])}"
        for issue, ids in EXPECTED.items() if ids - flagged[issue]]
-report("(c) flags.sql catches all 4 planted issues by event_id", bad,
-       f"{sum(len(v) for v in EXPECTED.values())} planted events expected")
+if STRICT:
+    report("(c) flags.sql catches all 4 planted issues by event_id", bad,
+           f"{sum(len(v) for v in EXPECTED.values())} planted events expected")
+else:
+    print(f"INFO  (c) flags.sql found {len(flags)} flagged events (not a pass/fail check on this source)")
+    for issue in sorted(flagged):
+        print(f"        {issue}: {sorted(flagged[issue])}")
+    print(f"        planted issues not found here: {bad if bad else 'none'}")
 extra = sorted((f["event_id"], f["issue"]) for f in flags
                if f["event_id"] not in EXPECTED.get(f["issue"], set()))
 print(f"        flagged beyond the planted list: {extra if extra else 'none'}")
@@ -76,7 +91,7 @@ report("(d) GRR never exceeds 100%", bad, f"{len(retention)} months")
 # (e) End-of-month ARR recomputed in plain Python from events.csv matches the bridge.
 #     Independent of the SQL, so a shared mistake in bridge.sql can't pass (a) and (b) alone.
 events = defaultdict(list)
-with open(HERE / "events.csv", newline="") as fh:
+with open(LOG, newline="") as fh:
     for r in csv.DictReader(fh):
         events[r["customer_id"]].append((r["event_date"], r["event_id"], int(r["mrr_after"])))
 bad = []
@@ -96,8 +111,8 @@ report("(e) bridge end ARR matches an independent Python recompute", bad, f"{len
 #     retention exactly, and running every scenario leaves events.csv byte-for-byte unchanged.
 import hashlib  # noqa: E402
 import flag_impact  # noqa: E402
-before = hashlib.sha256((HERE / "events.csv").read_bytes()).hexdigest()
-raw_rows = flag_impact.load_events()
+before = hashlib.sha256(LOG.read_bytes()).hexdigest()
+raw_rows = flag_impact.load_events(LOG)
 same_bridge, same_ret = flag_impact.metrics(raw_rows)
 bad = []
 if same_bridge != bridge:
@@ -105,10 +120,10 @@ if same_bridge != bridge:
 if same_ret != retention:
     bad.append("retention from an unchanged copy of the log differs from the reported retention")
 n_scen = 0
-for _name, _issue, _cid, _ids, fixed in flag_impact.scenarios(raw_rows):
+for _name, _issue, _cid, _ids, fixed in flag_impact.scenarios(raw_rows, EVENTS_DIR):
     flag_impact.metrics(fixed)
     n_scen += 1
-if hashlib.sha256((HERE / "events.csv").read_bytes()).hexdigest() != before:
+if hashlib.sha256(LOG.read_bytes()).hexdigest() != before:
     bad.append("events.csv changed while running the what-if scenarios")
 report("(f) what-if engine: identity reproduces reported figures, events.csv untouched", bad,
        f"{n_scen} scenarios run")

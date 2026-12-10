@@ -23,6 +23,7 @@ SQL reporting and DB (use the venv):
 Board metrics (use the venv):
 - `.venv/bin/python board-metrics/run.py`: runs `sql/flags.sql`, `bridge.sql` and `retention.sql`, prints each, writes `board-metrics/output/*.csv`, then runs `flag_impact.py` (what-if impact of each data flag, `output/flag_impact.csv`).
 - `.venv/bin/python board-metrics/check.py`: the referee. Read-only. Must exit 0 (every check PASS).
+- Sheet source (`billing-sheet-pull` skill): `validate_pull.py` gates a pull from the Google Sheet into `board-metrics/pulled/` (gitignored); then `run.py --source sheet` and `check.py --source sheet` (output in `output/sheet/`). Tests: `.venv/bin/python board-metrics/tests/sheet_pull_tests.py`, must exit 0.
 
 Demo fit check:
 - `python3 -m json.tool demo-fit-check/workflow.json > /dev/null`: the only local check; it confirms the export still parses.

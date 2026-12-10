@@ -65,10 +65,10 @@ def metrics(rows):
         shutil.rmtree(tmp)
 
 
-def flag_groups():
-    """{(issue, customer_id): [event_ids]} from sql/flags.sql, run fresh on events.csv."""
+def flag_groups(folder=HERE):
+    """{(issue, customer_id): [event_ids]} from sql/flags.sql, run fresh on folder/events.csv."""
     groups = defaultdict(list)
-    for f in run_sql("flags", HERE):
+    for f in run_sql("flags", folder):
         groups[(f["issue"], f["customer_id"])].append(f["event_id"])
     return {k: sorted(v) for k, v in sorted(groups.items())}
 
@@ -107,10 +107,10 @@ def correct(rows, issue, cid, ids):
     raise ValueError(f"no correction defined for issue {issue!r}")
 
 
-def scenarios(rows=None):
+def scenarios(rows=None, folder=HERE):
     """[(scenario, issue, customer_id, event_ids, corrected_rows)], one per group plus 'all'."""
-    rows = load_events() if rows is None else rows
-    groups = flag_groups()
+    rows = load_events(folder / "events.csv") if rows is None else rows
+    groups = flag_groups(folder)
     out = []
     combined = rows
     # Duplicates first, so the other corrections see a deduped log in 'all'.
@@ -122,13 +122,13 @@ def scenarios(rows=None):
     return out
 
 
-def main():
-    rows = load_events()
+def main(folder=HERE, out_dir=HERE / "output"):
+    rows = load_events(folder / "events.csv")
     rep_bridge, rep_ret = metrics(rows)
     rep_b = {r["month"]: r for r in rep_bridge}
     rep_r = {r["month"]: r for r in rep_ret}
     out = []
-    for name, issue, cid, ids, fixed in scenarios(rows):
+    for name, issue, cid, ids, fixed in scenarios(rows, folder):
         cor_bridge, cor_ret = metrics(fixed)
         cor_b = {r["month"]: r for r in cor_bridge}
         cor_r = {r["month"]: r for r in cor_ret}
@@ -143,13 +143,14 @@ def main():
                 out.append({**base, "month": m, "base_month": rep["base_month"], "metric": k,
                             "reported": rep[k], "if_corrected": cor_r[m][k],
                             "change": round(float(cor_r[m][k]) - float(rep[k]), 1)})
-    (HERE / "output").mkdir(exist_ok=True)
-    with open(HERE / "output" / "flag_impact.csv", "w", newline="") as fh:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with open(out_dir / "flag_impact.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(out[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(out)
     nonzero = [r for r in out if r["change"] != 0]
-    print(f"== flag_impact.py  ->  output/flag_impact.csv: {len(out)} rows, "
+    show = out_dir.relative_to(HERE) if out_dir.is_relative_to(HERE) else out_dir
+    print(f"== flag_impact.py  ->  {show}/flag_impact.csv: {len(out)} rows, "
           f"{len(nonzero)} with a non-zero change")
     print("scenario,month,base_month,metric,reported,if_corrected,change")
     for r in nonzero:
