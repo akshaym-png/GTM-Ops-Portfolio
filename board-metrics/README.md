@@ -56,6 +56,40 @@ Some of the skill's rules are only instructions to Claude, and no script enforce
 - Don't explain GRR only as "expansion covered the losses", which hides the churn.
 - Say on the page that the what-ifs are what-ifs and every flag stays open.
 
+## Pulling from a Google Sheet
+
+Billing exports often end up in a spreadsheet anyone can edit. The pack can read its log from a Google Sheet instead of `events.csv`. The billing data in the Sheet is the same fake data. Each part of the job has one owner:
+
+- **Claude** reads the Sheet through the Google Drive connector (MCP). It only reads.
+- **A skill** (`.claude/skills/billing-sheet-pull/`) holds the steps, so every pull runs the same way.
+- **Scripts** do the checking. Claude doesn't judge whether a pull is good.
+- **A person** approves any change to a past row.
+
+This project's local Claude Code settings block Claude from the Sheets and Drive write tools, and from email and calendar. Those settings live in `.claude/settings.local.json`, which isn't in this repo.
+
+Every pull is untrusted until `validate_pull.py` passes it through three gates:
+
+1. **Same data twice.** The Sheet is downloaded twice, and its revision is checked before and after. If the downloads differ or the revision moved, the pull stops.
+2. **Valid shape.** The header, ids, dates and event types are checked, and each problem names its cell, like `D2: event_date '1/21/2025'`.
+3. **The past stays put.** New rows are fine. A changed past row stops the pull and prints old -> new. A missing row always stops it.
+
+An accepted pull goes to `pulled/` (gitignored), and `run.py --source sheet` writes to `output/sheet/`. The committed log and its outputs never change.
+
+### Approving a real correction
+
+Sometimes a past row really was wrong. `preview_change.py` shows what the change would do before anyone signs off: each cell old -> new, every month of ARR, NRR and GRR that moves, flags created or cleared, and a warning if the customer's later rows no longer add up (say `mrr_change` was fixed but `mrr_after` wasn't). `approve.py` then approves one cell at a time. It needs the exact old and new values, a reason and a typed confirmation at a terminal. It appends a line to a local log, tied to the sha256 of that exact pull. Gate 3 lets the change through only if a matching entry exists, and it stops if any earlier entry was edited or removed. The real log stays local. `approvals/example.jsonl` shows what an entry looks like.
+
+This stops accidental approvals, not deliberate ones. The test suite gets an approval by driving `approve.py` on a simulated terminal, so the terminal check doesn't prove a person was there. The log isn't signed either. The real control is reviewing changes to the scripts.
+
+### Run on a live Sheet
+
+As a practice correction, E00283 (Fable Freight, a new customer in November 2026) was changed in the Sheet from $1,200 to $1,500 a month, in both `mrr_change` and `mrr_after`.
+
+1. The pull stopped at gate 3 and printed both cells, 1200 -> 1500.
+2. The preview showed November 2026 new ARR going from $495,600 to $499,200 and end ARR from $6,733,200 to $6,736,800, both up $3,600. NRR and GRR didn't move, and no flags were created or cleared.
+3. Both cells were approved in a terminal with the reason "Practice correction: Fable Freight signed at $1,500 a month, not $1,200".
+4. The next pull was accepted, and `check.py --source sheet` passed.
+
 ## How to run it
 
 From the repo root:
@@ -65,6 +99,7 @@ From the repo root:
     .venv/bin/python board-metrics/run.py      # writes board-metrics/output/*.csv
     .venv/bin/python board-metrics/check.py    # must exit 0
     bash .claude/skills/board-commentary/tests/run_tests.sh
+    .venv/bin/python board-metrics/tests/sheet_pull_tests.py   # Sheet gates and approvals; no Sheet needed
 
 To write a page, ask Claude Code for board commentary on a month, like "board commentary for 2026-11". The skill runs `run.py` and `check.py`, and it is told to stop if `check.py` fails. Otherwise it writes `board-metrics/output/commentary-2026-11.md`, checks it, and saves `commentary-2026-11.clean.md` for the deck. `output/` is gitignored, so pages stay local.
 
