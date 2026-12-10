@@ -49,7 +49,7 @@ The page's headline names this flag and both lines it moves. `check_page.py` fai
 
 The data is fake. A script wrote the log and planted the issues, so the flags catch the four kinds of problems I knew to plant. Real billing data will have problems I didn't think of.
 
-The what-if corrections are my rules: drop the duplicate, rebuild the balance from the running total, and so on. They're reasonable guesses at the right number, not confirmed fixes.
+The what-if corrections follow simple rules: drop the duplicate, rebuild the balance from the running total, and so on. They're reasonable guesses at the right number, not confirmed fixes.
 
 Some of the skill's rules are only instructions to Claude, and no script enforces them. These four matter most:
 
